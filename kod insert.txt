@@ -1,0 +1,53 @@
+use bakkal;
+go
+insert into musteri (musteri_id,musteri_adresi,musteri_adi) values (23,'küçükçekmce','mehmet')
+insert into musteri (musteri_id,musteri_adresi,musteri_adi) values (25,'lülebuyrgaz','yunus')
+insert into musteri (musteri_id,musteri_adresi,musteri_adi) values (26,'diyarbakır','ayşe')
+insert into siparisler(siparis_id,musteri_id,tarih) values (14,3,'01.01.2025')
+insert into siparisler(siparis_id,musteri_id,tarih) values (13,2,'12.12.2023')
+insert into siparisler(siparis_id,musteri_id,tarih) values (15,5,'12.12.2023')
+insert into siparisler(siparis_id,musteri_id,tarih) values (16,4,'12.12.2023')
+insert into satis(satis_id,satis_miktari) values (12,1000)
+insert into satis(satis_id,satis_miktari) values (10,2000)
+insert into satis(satis_id,satis_miktari) values (13,4000)
+insert into satis(satis_id,satis_miktari) values (15,6000)
+insert into satis(satis_id,satis_miktari) values (16,7000)
+insert into mal( mal_id,mal_adi,alis_fiyati,satis_fiyati,stt_tarihi,uretim_tarihi) values(22,'sut','10','20','11.03.2025','09.01.2025')
+insert into mal( mal_id,mal_adi,alis_fiyati,satis_fiyati,stt_tarihi,uretim_tarihi) values(23,'peynir','20','30','11.03.2025','09.01.2025')
+insert into mal( mal_id,mal_adi,alis_fiyati,satis_fiyati,stt_tarihi,uretim_tarihi) values(24,'salam','30','40','11.03.2025','09.01.2025')
+insert into mal( mal_id,mal_adi,alis_fiyati,satis_fiyati,stt_tarihi,uretim_tarihi) values(25,'sucuk','40','50','11.03.2025','09.01.2025')
+insert into mal( mal_id,mal_adi,alis_fiyati,satis_fiyati,stt_tarihi,uretim_tarihi) values(26,'sosis','50','60','11.03.2025','09.01.2025')
+
+
+
+
+create database bakkal;
+
+go
+
+use bakkal;
+
+go
+create table satis(
+satis_id int primary key,
+satis_miktari int);
+create table mal(
+mal_id int primary key,
+mal_adi varchar(20),
+alis_fiyati money,
+satis_fiyati money,
+stt_tarihi datetime,
+uretim_tarihi datetime);
+create table musteri(
+musteri_id int primary key,
+musteri_adresi varchar(30),
+musteri_adi varchar(20));
+create table siparisler(
+siparis_id int primary key,
+musteri_id int,
+tarih datetime);
+
+
+
+
+
